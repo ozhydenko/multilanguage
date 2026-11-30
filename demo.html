@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multilanguage demo</title>
+  <meta name="page-title" lang="cs" content="Ukázka vícejazyčné stránky">
+  <meta name="page-title" lang="en" content="Multilanguage demo">
+  <meta name="page-title" lang="pt" content="Demonstração multilíngue">
+  <meta name="page-title" lang="uk" content="Демонстрація багатомовної сторінки">
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 20px;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #243142;
+      background: #fff;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: 2em; }
+    h2 { margin-top: 1.5em; font-size: 1.3em; }
+    a { color: #1559a6; }
+    a:hover { text-decoration: none; }
+    a:focus, select:focus { outline: 2px solid #1559a6; outline-offset: 3px; }
+    code { font-family: Consolas, monospace; font-size: 0.95em; }
+    pre { overflow-x: auto; padding: 16px; background: #f3f5f7; border: 1px solid #d9e0e7; }
+    li { margin-bottom: 0.7em; }
+    .language-picker { margin-bottom: 24px; }
+    .language-picker label { margin-right: 8px; font-weight: bold; }
+    select { max-width: 100%; padding: 6px; font: inherit; }
+    .shared { padding: 12px 16px; border-left: 4px solid #7690a9; background: #f3f5f7; }
+    .links { margin-top: 28px; padding-top: 8px; border-top: 1px solid #d9e0e7; }
+  </style>
+  <script src="multilanguage.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <p>Please enable JavaScript in your browser to view the translated text and try the language selector.</p>
+  </noscript>
+
+  <div class="language-picker">
+    <label for="language" lang="cs" hidden>Jazyk</label>
+    <label for="language" lang="en" hidden>Language</label>
+    <label for="language" lang="pt" hidden>Idioma</label>
+    <label for="language" lang="uk" hidden>Мова</label>
+    <select id="language" hidden></select>
+  </div>
+
+  <main>
+    <!-- A lang attribute can control a whole section, including its child elements. -->
+    <section lang="cs" hidden>
+      <h1>Jedna stránka, čtyři jazyky</h1>
+      <p>Tato stránka používá <code>multilanguage.js</code> k zobrazení jednoho překladu HTML najednou. Vyberte jazyk v nabídce nahoře: změní se text i název karty prohlížeče.</p>
+      <h2>Jak stránku připravit</h2>
+      <ol>
+        <li>Uložte <code>multilanguage.js</code> do stejné složky jako soubor HTML a načtěte jej v části <code>&lt;head&gt;</code> s atributem <code>defer</code>.</li>
+        <li>Pro každý překlad vytvořte samostatný prvek s atributy <code>lang</code> a <code>hidden</code>. Jazyk můžete nastavit pro odstavec i pro celý oddíl.</li>
+        <li>Přidejte prázdný prvek <code>&lt;select id="language"&gt;</code>. Skript do něj automaticky doplní dostupné jazyky. Pokud jej vynecháte, vytvoří se neviditelný seznam.</li>
+        <li>Překlady názvu karty prohlížeče uložte do prvků <code>&lt;meta name="page-title" lang="…" content="…"&gt;</code>. Název karty se může lišit od nadpisu stránky.</li>
+      </ol>
+      <p>Nejprve se vyhodnotí parametr <code>hl</code> v URL. Potom se použijí předvolby prohlížeče a případně nastavené podobné jazyky. Pokud se nenajde vhodný překlad, použije se angličtina.</p>
+    </section>
+
+    <section lang="en" hidden>
+      <h1>One page, four languages</h1>
+      <p>This page uses <code>multilanguage.js</code> to display one HTML translation at a time. Choose a language above: the text and the browser tab title will change together.</p>
+      <h2>How to set up a page</h2>
+      <ol>
+        <li>Place <code>multilanguage.js</code> beside the HTML file and load it in <code>&lt;head&gt;</code> with the <code>defer</code> attribute.</li>
+        <li>Give each translation its own element with <code>lang</code> and <code>hidden</code> attributes. A language can apply to a paragraph or a whole section.</li>
+        <li>Add an empty <code>&lt;select id="language"&gt;</code>. The script fills it with the available languages. If you omit it, the script creates an invisible selector.</li>
+        <li>Store translated tab titles in <code>&lt;meta name="page-title" lang="…" content="…"&gt;</code> elements. The tab title can differ from the page heading.</li>
+      </ol>
+      <p>The script checks the URL parameter <code>hl</code> first, then browser preferences and any configured related-language fallbacks. If no suitable translation is found, it uses English.</p>
+    </section>
+
+    <section lang="pt" hidden>
+      <h1>Uma página, quatro idiomas</h1>
+      <p>Esta página usa <code>multilanguage.js</code> para exibir uma tradução do HTML por vez. Escolha um idioma na lista acima: o texto e o título da aba do navegador mudarão juntos.</p>
+      <h2>Como preparar uma página</h2>
+      <ol>
+        <li>Coloque <code>multilanguage.js</code> na mesma pasta do arquivo HTML e carregue-o no <code>&lt;head&gt;</code> com o atributo <code>defer</code>.</li>
+        <li>Crie um elemento separado para cada tradução, com os atributos <code>lang</code> e <code>hidden</code>. O idioma pode ser definido para um parágrafo ou uma seção inteira.</li>
+        <li>Adicione um <code>&lt;select id="language"&gt;</code> vazio. O script preenche a lista com os idiomas disponíveis. Se você omitir esse elemento, o script criará um seletor invisível.</li>
+        <li>Guarde as traduções do título da aba em elementos <code>&lt;meta name="page-title" lang="…" content="…"&gt;</code>. O título da aba pode ser diferente do cabeçalho da página.</li>
+      </ol>
+      <p>O script verifica primeiro o parâmetro <code>hl</code> da URL, depois as preferências do navegador e os idiomas semelhantes configurados como alternativas. Se não encontrar uma tradução adequada, usa o inglês.</p>
+    </section>
+
+    <section lang="uk" hidden>
+      <h1>Одна сторінка, чотири мови</h1>
+      <p>Ця сторінка використовує <code>multilanguage.js</code>, щоб показувати один переклад HTML за раз. Виберіть мову у списку вгорі: текст і заголовок вкладки браузера зміняться разом.</p>
+      <h2>Як підготувати сторінку</h2>
+      <ol>
+        <li>Помістіть <code>multilanguage.js</code> поруч із HTML-файлом і підключіть його в <code>&lt;head&gt;</code> з атрибутом <code>defer</code>.</li>
+        <li>Для кожного перекладу створіть окремий елемент з атрибутами <code>lang</code> і <code>hidden</code>. Мову можна задавати для абзацу або цілого розділу.</li>
+        <li>Додайте порожній <code>&lt;select id="language"&gt;</code>. Скрипт заповнить список доступними мовами. Якщо цей елемент відсутній, скрипт створить невидимий список.</li>
+        <li>Збережіть переклади заголовка вкладки в елементах <code>&lt;meta name="page-title" lang="…" content="…"&gt;</code>. Заголовок вкладки може відрізнятися від заголовка сторінки.</li>
+      </ol>
+      <p>Скрипт спочатку перевіряє параметр <code>hl</code> в URL, потім налаштування браузера та споріднені мови, задані як запасні варіанти. Якщо відповідного перекладу немає, використовується англійська.</p>
+    </section>
+
+    <h2 lang="cs" hidden>Krátký příklad HTML</h2>
+    <h2 lang="en" hidden>A short HTML example</h2>
+    <h2 lang="pt" hidden>Um pequeno exemplo de HTML</h2>
+    <h2 lang="uk" hidden>Короткий приклад HTML</h2>
+    <pre><code>&lt;style&gt;[hidden] { display: none !important; }&lt;/style&gt;
+&lt;meta name="page-title" lang="en" content="My page"&gt;
+&lt;script src="multilanguage.js" defer&gt;&lt;/script&gt;
+
+&lt;select id="language" aria-label="Language" hidden&gt;&lt;/select&gt;
+&lt;p lang="cs" hidden&gt;Ahoj!&lt;/p&gt;
+&lt;p lang="en" hidden&gt;Hello!&lt;/p&gt;
+&lt;p lang="pt" hidden&gt;Olá!&lt;/p&gt;
+&lt;p lang="uk" hidden&gt;Вітаю!&lt;/p&gt;
+
+&lt;a href="samplepage.html" data-language-link&gt;…&lt;/a&gt;</code></pre>
+
+    <!-- This paragraph intentionally has no language-specific version or lang attribute. -->
+    <p class="shared">This shared paragraph has no language versions and stays visible for every selection.</p>
+
+    <section class="links">
+      <h2 lang="cs" hidden>Vyzkoušejte přechod na jinou stránku</h2>
+      <h2 lang="en" hidden>Try another page</h2>
+      <h2 lang="pt" hidden>Experimente outra página</h2>
+      <h2 lang="uk" hidden>Спробуйте перейти на іншу сторінку</h2>
+
+      <p lang="cs" hidden>Odkaz níže má atribut <code>data-language-link</code>. Pokud se vybraný jazyk liší od výchozího jazyka určeného prohlížečem, skript přidá parametr <code>hl</code>, například <code>?hl=cs</code>. Cílová stránka jej přečte a použije stejný jazyk. Při návratu k výchozímu jazyku se parametr z odkazu odstraní.</p>
+      <p lang="en" hidden>The link below has <code>data-language-link</code>. When your selection differs from the browser-derived default, the script adds an <code>hl</code> parameter, such as <code>?hl=en</code>. The destination reads it and uses the same language. Returning to the default language removes the parameter from the link.</p>
+      <p lang="pt" hidden>O link abaixo tem o atributo <code>data-language-link</code>. Quando sua escolha difere do idioma padrão definido a partir do navegador, o script adiciona o parâmetro <code>hl</code>, por exemplo <code>?hl=pt</code>. A página de destino lê esse parâmetro e usa o mesmo idioma. Ao voltar ao idioma padrão, o parâmetro é removido do link.</p>
+      <p lang="uk" hidden>Посилання нижче має атрибут <code>data-language-link</code>. Якщо вибрана мова відрізняється від типової, визначеної за налаштуваннями браузера, скрипт додає параметр <code>hl</code>, наприклад <code>?hl=uk</code>. Цільова сторінка читає його та використовує ту саму мову. Після повернення до типової мови параметр із посилання видаляється.</p>
+
+      <p>
+        <a href="samplepage.html" data-language-link>
+          <span lang="cs" hidden>Otevřít ukázkovou stránku a zachovat vybraný jazyk</span>
+          <span lang="en" hidden>Open the sample page and keep the selected language</span>
+          <span lang="pt" hidden>Abrir a página de exemplo e manter o idioma selecionado</span>
+          <span lang="uk" hidden>Відкрити приклад сторінки зі збереженням вибраної мови</span>
+        </a>
+      </p>
+
+      <p lang="cs" hidden>Následující externí odkaz nemá atribut <code>data-language-link</code>, takže skript jeho adresu nemění a nepředává mu volbu jazyka.</p>
+      <p lang="en" hidden>The following external link has no <code>data-language-link</code> attribute, so the script leaves its address unchanged and does not pass on your language choice.</p>
+      <p lang="pt" hidden>O link externo a seguir não tem o atributo <code>data-language-link</code>. Por isso, o script não altera seu endereço nem transmite a escolha do idioma.</p>
+      <p lang="uk" hidden>Наступне зовнішнє посилання не має атрибута <code>data-language-link</code>, тому скрипт не змінює його адресу й не передає вибрану мову.</p>
+      <p>
+        <a href="https://www.ufabc.edu.br/ensino/docentes/olexandr-zhydenko">
+          <span lang="cs" hidden>Externí odkaz bez předávání jazyka</span>
+          <span lang="en" hidden>External link without language propagation</span>
+          <span lang="pt" hidden>Link externo sem transmissão do idioma</span>
+          <span lang="uk" hidden>Зовнішнє посилання без передавання мови</span>
+        </a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
