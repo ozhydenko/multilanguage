@@ -1,4 +1,5 @@
 // Multilingual HTML support: implementation by OpenAI Codex (Astra).
+// https://github.com/ozhydenko/multilanguage
 
 (function () {
   "use strict";
@@ -19,6 +20,7 @@
   ];
 
   var languageSelect = document.getElementById("language");
+
   var isGeneratedSelect = !languageSelect;
   if (isGeneratedSelect) {
     languageSelect = document.createElement("select");
@@ -27,6 +29,7 @@
     languageSelect.style.display = "none";
     document.body.appendChild(languageSelect);
   }
+
   var defaultTitle = document.title;
   var metadataTranslations = document.querySelectorAll("head meta[lang][content]");
 
@@ -58,6 +61,7 @@
   while (languageSelect.firstChild) {
     languageSelect.removeChild(languageSelect.firstChild);
   }
+
   var browserLanguages = getBrowserLanguages();
   var defaultLanguage = browserLanguages.length ? browserLanguages[0] : (matchLanguage("en") || "en");
   var preferredLanguages = getPreferredLanguages();
@@ -65,6 +69,8 @@
   for (var j = 0; j < languages.length; j++) {
     var option = document.createElement("option");
     option.value = languages[j];
+    // Options must exist before the browser restores its selection.
+    languageSelect.appendChild(option);
     options.push(option);
     var groupIndex = browserLanguages.indexOf(languages[j]) !== -1 ? 0 : 1;
     groups[groupIndex].push(option);
@@ -115,10 +121,12 @@
         // Use the browser's basic locale comparison if this locale is unsupported.
       }
     }
+
     function compareOptions(first, second) {
       return collator ? collator.compare(first.text, second.text)
         : first.text.localeCompare(second.text);
     }
+
     for (var n = 0; n < groups.length; n++) {
       var group = groups[n];
       group.sort(compareOptions);
@@ -185,7 +193,6 @@
         }
       }
     }
-
     return matches;
   }
 
@@ -235,7 +242,7 @@
       if (typeof replacement !== "string" || declaredLanguages.indexOf(replacement.toLowerCase()) === -1) {
         break;
       }
-      // An active primary-language alias replaces the full tag (ua-UA -> uk).
+      // An active primary-language alias replaces the full tag (en-UK -> en).
       resolved = replacement.toLowerCase();
       primaryLanguage = resolved.split("-")[0];
     }
@@ -247,7 +254,7 @@
     var preferredLanguage = language.toLowerCase();
     var requestedScript = getLanguageScript(preferredLanguage);
 
-    // Try the full language tag first, then less specific tags (pt-BR -> pt).
+    // Try the full language tag first, then less specific tags (en-UK -> en).
     while (preferredLanguage) {
       var resolvedLanguage = resolveLanguageAlias(preferredLanguage);
       if (languages.indexOf(resolvedLanguage) !== -1) {
@@ -329,10 +336,15 @@
     setLanguage(languageSelect.value);
   });
 
-  setLanguage(preferredLanguages.length ? preferredLanguages[0] : defaultLanguage);
+  window.addEventListener("pageshow", function () {
+    // History navigation may restore form values after pageshow without a change event.
+    window.setTimeout(function () {
+      setLanguage(languageSelect.value);
+      if (!isGeneratedSelect) {
+        languageSelect.removeAttribute("hidden");
+      }
+    }, 0);
+  });
 
-  if (!isGeneratedSelect) {
-    languageSelect.removeAttribute("hidden");
-  }
-
+  languageSelect.value = preferredLanguages.length ? preferredLanguages[0] : defaultLanguage;
 })();
